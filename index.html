@@ -123,24 +123,57 @@ box-shadow:0 3px 10px rgba(0,0,0,0.15); z-index:1000; font-family:Arial;">
     <p style="text-align:center; font-size:13px; margin:15px 0 0 0;">Não tem conta? <a href="#" onclick="mostrarCadastro(); 
 	return false;" style="color:#003399; font-weight:bold;">Cadastre-se</a></p>
   </div>
-  
-
-  <div id="formCadastro" style="display:none;">
-    <label style="font-size:13px; font-weight:bold;">Nome:</label><br>
-    <input id="nomeCad" type="text" placeholder="Seu nome" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
-    <label style="font-size:13px; font-weight:bold;">E-mail:</label><br>
-    <input id="emailCad" type="email" placeholder="seu@email.com" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
-    <label style="font-size:13px; font-weight:bold;">Senha:</label><br>
-    <input id="senhaCad" type="password" placeholder="Crie uma senha" style="width:100%; padding:10px; margin:5px 0 15px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
-    <button onclick="fazerCadastro()" style="width:100%; background:#28a745; color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">CADASTRAR</button>
-    <p style="text-align:center; font-size:13px; margin:15px 0 0 0;"><a href="#" onclick="mostrarLogin(); return false;" style="color:#003399; font-weight:bold;">Já tenho conta</a></p>
-  </div>
 
   <div id="logado" style="display:none; text-align:center;">
     <p style="font-weight:bold; color:#003399;">Bem-vindo, <span id="nomeUsuario"></span>!</p>
     <button onclick="sair()" style="background:#dc3545; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">SAIR</button>
   </div>
 </div>
+
+<!-- JANELA NOVA DE CADASTRO -->
+<div id="janelaCadastro" onclick="if(event.target===this) fecharCadastro()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:99999; align-items:center; justify-content:center; padding:15px; box-sizing:border-box; overflow-y:auto;">
+  <div style="background:white; width:100%; max-width:480px; border-radius:15px; padding:20px; box-sizing:border-box; font-family:Arial; position:relative; margin:auto;">
+    <span onclick="fecharCadastro()" style="position:absolute; top:8px; right:14px; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+    <h2 style="text-align:center; color:#003399; margin:0 0 15px 0;">🦁 CRIAR CONTA</h2>
+
+    <label style="font-size:13px; font-weight:bold;">Nome completo: *</label><br>
+    <input id="nomeCad" type="text" placeholder="Ex: João da Silva Santos" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">CPF: *</label><br>
+    <input id="cpfCad" type="text" placeholder="000.000.000-00" maxlength="14" oninput="this.value=mascaraCPF(this.value)" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">CEP: *</label><br>
+    <input id="cepCad" type="text" placeholder="88000-000" maxlength="9" oninput="this.value=mascaraCEP(this.value)" onblur="buscarCEP()" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Endereço (Rua): *</label><br>
+    <input id="ruaCad" type="text" placeholder="Rua, Avenida..." style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Número: *</label><br>
+    <input id="numeroCad" type="text" placeholder="123" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Bairro: *</label><br>
+    <input id="bairroCad" type="text" placeholder="Centro" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Cidade: *</label><br>
+    <input id="cidadeCad" type="text" placeholder="Florianópolis" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Estado: *</label><br>
+    <input id="estadoCad" type="text" placeholder="SC" maxlength="2" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; text-transform:uppercase;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Telefone / WhatsApp: *</label><br>
+    <input id="telCad" type="text" placeholder="(48) 99999-9999" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">E-mail: *</label><br>
+    <input id="emailCad" type="email" placeholder="seu@email.com" style="width:100%; padding:10px; margin:5px 0 10px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <label style="font-size:13px; font-weight:bold;">Senha (mínimo 6 caracteres): *</label><br>
+    <input id="senhaCad" type="password" placeholder="Crie uma senha com no mínimo 6 caracteres" style="width:100%; padding:10px; margin:5px 0 15px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
+
+    <button onclick="fazerCadastro()" style="width:100%; background:#28a745; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; font-size:16px; cursor:pointer;">CADASTRAR</button>
+    <p style="text-align:center; font-size:13px; margin:15px 0 0 0;"><a href="#" onclick="fecharCadastro(); return false;" style="color:#003399; font-weight:bold;">Já tenho conta - Fazer login</a></p>
+  </div>
+</div>
+
 	<div style="position:absolute; left:20px; top:780px; text-align:center; z-index:10;">
 <a href="https://instagram.com/imperioazurra" target="_blank" style="display:inline-flex; align-items:center; justify-content:center;
 gap:8px; background:white; color:#0b4db3; font-size:17px; font-weight:bold; padding:12px 10px; width:190px; box-sizing:border-box;
@@ -162,21 +195,88 @@ border-radius:30px; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);
 
 <script>
 function mostrarCadastro(){
-  document.getElementById('formLogin').style.display='none';
-  document.getElementById('formCadastro').style.display='block';
+  document.getElementById('janelaCadastro').style.display='flex';
+}
+function fecharCadastro(){
+  document.getElementById('janelaCadastro').style.display='none';
 }
 function mostrarLogin(){
-  document.getElementById('formCadastro').style.display='none';
-  document.getElementById('formLogin').style.display='block';
+  fecharCadastro();
 }
-function fazerCadastro(){
-  let nome = document.getElementById('nomeCad').value;
-  let email = document.getElementById('emailCad').value;
+function mascaraCPF(v){
+  v=v.replace(/\D/g,'');
+  v=v.replace(/(\d{3})(\d)/,'$1.$2');
+  v=v.replace(/(\d{3})(\d)/,'$1.$2');
+  v=v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  return v;
+}
+function mascaraCEP(v){
+  v=v.replace(/\D/g,'');
+  v=v.replace(/(\d{5})(\d)/,'$1-$2');
+  return v;
+}
+function validarCPF(cpf){
+  cpf = cpf.replace(/[^\d]+/g,'');
+  if(cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+  let soma = 0;
+  for(let i=0;i<9;i++) soma += parseInt(cpf.charAt(i)) * (10-i);
+  let resto = (soma * 10) % 11;
+  if(resto === 10 || resto === 11) resto = 0;
+  if(resto !== parseInt(cpf.charAt(9))) return false;
+  soma = 0;
+  for(let i=0;i<10;i++) soma += parseInt(cpf.charAt(i)) * (11-i);
+  resto = (soma * 10) % 11;
+  if(resto === 10 || resto === 11) resto = 0;
+  if(resto !== parseInt(cpf.charAt(10))) return false;
+  return true;
+}
+async function buscarCEP(){
+  let cep = document.getElementById('cepCad').value.replace(/\D/g,'');
+  if(cep.length !== 8) return;
+  try{
+    let resp = await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+    let dados = await resp.json();
+    if(dados.erro){ alert('CEP não existe! Digite um CEP real.'); document.getElementById('cepCad').value=''; return; }
+    document.getElementById('ruaCad').value = dados.logradouro || '';
+    document.getElementById('bairroCad').value = dados.bairro || '';
+    document.getElementById('cidadeCad').value = dados.localidade || '';
+    document.getElementById('estadoCad').value = dados.uf || '';
+  }catch(e){}
+}
+async function fazerCadastro(){
+  let nome = document.getElementById('nomeCad').value.trim();
+  let cpf = document.getElementById('cpfCad').value.trim();
+  let cep = document.getElementById('cepCad').value.trim();
+  let rua = document.getElementById('ruaCad').value.trim();
+  let numero = document.getElementById('numeroCad').value.trim();
+  let bairro = document.getElementById('bairroCad').value.trim();
+  let cidade = document.getElementById('cidadeCad').value.trim();
+  let estado = document.getElementById('estadoCad').value.trim();
+  let tel = document.getElementById('telCad').value.trim();
+  let email = document.getElementById('emailCad').value.trim();
   let senha = document.getElementById('senhaCad').value;
-  if(!nome || !email || !senha){ alert('Preencha tudo!'); return; }
-  localStorage.setItem('usuario_'+email, JSON.stringify({nome:nome, senha:senha}));
+
+  if(!nome || nome.split(' ').filter(p=>p.length>1).length < 2){ alert('Digite seu nome completo! Ex: João da Silva'); return; }
+  if(!validarCPF(cpf)){ alert('CPF inválido! Digite um CPF real, não inventado.'); return; }
+  if(cep.replace(/\D/g,'').length !== 8){ alert('Digite um CEP válido com 8 números!'); return; }
+  // Confere se o CEP existe de verdade
+  try{
+    let r = await fetch('https://viacep.com.br/ws/'+cep.replace(/\D/g,'')+'/json/');
+    let d = await r.json();
+    if(d.erro){ alert('CEP não existe! Digite um CEP real.'); return; }
+  }catch(e){}
+  if(!rua || rua.length < 3){ alert('Digite seu endereço (rua) completo!'); return; }
+  if(!numero){ alert('Digite o número da sua casa!'); return; }
+  if(!bairro || bairro.length < 2){ alert('Digite seu bairro!'); return; }
+  if(!cidade || cidade.length < 2){ alert('Digite sua cidade!'); return; }
+  if(!estado || estado.length !== 2){ alert('Digite seu estado com 2 letras! Ex: SC'); return; }
+  if(tel.replace(/\D/g,'').length < 10){ alert('Digite um telefone válido!'); return; }
+  if(!email.includes('@') || !email.includes('.') || email.length < 5){ alert('Digite um e-mail válido!'); return; }
+  if(senha.length < 6){ alert('A senha precisa ter no mínimo 6 caracteres!'); return; }
+
+  localStorage.setItem('usuario_'+email, JSON.stringify({nome:nome, cpf:cpf, cep:cep, rua:rua, numero:numero, bairro:bairro, cidade:cidade, estado:estado, tel:tel, senha:senha}));
   alert('Cadastro feito! Agora faça login!');
-  mostrarLogin();
+  fecharCadastro();
 }
 function fazerLogin(){
   let email = document.getElementById('emailLogin').value;
