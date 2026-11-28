@@ -198,16 +198,12 @@ solid #d4af37; border-bottom:3px solid #d4af37; z-index:9;"></div>
 
 <img src="logo-imperio.jpeg" onerror="this.onerror=null;this.src='logo-império.jpeg';" style="position:absolute; left:50%; top:955px; transform:translateX(-50%); 
 width:105px; height:105px; border-radius:50%; border:3px solid #d4af37; background:white; z-index:10; object-fit:cover;">
-<div id="historia-texto" style="position:absolute; left:50px; top:1080px; ...">
- <h2 style="color:#0b4db3; font-family:'Pirata One', cursive; font-size:105px; font-weight:400; margin:0; 
- text-transform:uppercase; -webkit-text-stroke:8px white; paint-order:stroke fill; text-shadow: 8px 8px 0px white, 
- -4px -4px 0px white, 4px -4px 0px white, -4px 4px 0px white, 10px 10px 0px rgba(0,0,0,0.35); letter-spacing:2px;">História Azurra</h2>
-  
-</div>
 
-<div id="historia-texto2" style="position:absolute; left:50px; top:1150px; width:900px;">
-    <p style="color:white; font-family:Arial, sans-serif; font-size:20px; line-height:1.6; font-weight:bold; -webkit-text-stroke: 1px #0B4ABF; text-shadow: 1px 1px 0 #0B4ABF, -1px -1px 0 #0B4ABF, 1px -1px 0 #0B4ABF, -1px 1px 0 #0B4ABF;">
-      <br><br>
+<!-- ===== QUADRO DA HISTÓRIA ===== -->
+<div id="quadro-historia" style="position:absolute; left:50%; top:1080px; transform:translateX(-50%); width:900px; max-width:92%; background:white; border:3px solid #d4af37; border-radius:20px; padding:25px 25px 30px 25px; box-shadow:0 10px 30px rgba(0,0,0,0.35); box-sizing:border-box; text-align:center; z-index:5;">
+  <h2 style="color:#0b4db3; font-family:'Pirata One', cursive; font-size:62px; font-weight:400; margin:10px 0 5px 0; text-transform:uppercase; letter-spacing:2px;">História Azurra</h2>
+  <div style="width:80px; height:4px; background:#d4af37; margin:0 auto 20px auto; border-radius:10px;"></div>
+  <p style="color:#0b2a6b; font-family:Arial, sans-serif; font-size:19px; line-height:1.7; font-weight:500; text-align:left; margin:0;">
     30 de julho de 2026 — O nascimento de uma paixão que virou união.<br><br>
     Toda grande história começa com um sonho. E o nosso nasceu de uma paixão que jamais se explica, apenas se sente: o amor pelo Avaí Futebol Clube.<br><br>
     No dia 30 de julho de 2026, nasceu a Império Azurra. Mais do que uma torcida, nasceu uma família, um movimento de pessoas unidas pelo mesmo escudo, pela mesma paixão e pelo mesmo sentimento que pulsa no peito de cada avaiano.<br><br>
@@ -218,12 +214,13 @@ width:105px; height:105px; border-radius:50%; border:3px solid #d4af37; backgrou
     A Império Azurra ainda tem muito para viver, muito para conquistar e muito para escrever. O que começou como um sonho hoje é realidade, e o futuro promete ser ainda maior.<br><br>
     Que venham novos desafios, novas amizades, novas viagens, novas bandeiras e novos capítulos. Que nunca nos falte coragem para crescer, humildade para aprender e paixão para continuar.<br><br>
     Porque a nossa história está apenas começando.<br><br>
-    30/07/2026 — O dia em que nasceu uma paixão, uma união e uma família.<br><br>
+    <span style="display:block; text-align:center; font-weight:bold; color:#0A3D9E;">30/07/2026 — O dia em que nasceu uma paixão, uma união e uma família.<br><br>
     💙 IMPÉRIO AZURRA 💙<br>
     Uma só paixão. Uma só família. Um só Leão.<br>
-    AVAÍ, NOSSO AMOR NÃO TEM FIM! 🦁💙
+    AVAÍ, NOSSO AMOR NÃO TEM FIM! 🦁💙</span>
   </p>
 </div>
+<!-- ===== FIM QUADRO DA HISTÓRIA ===== -->
 	
 	
 	<div style="blackground-color:white;text-aligm: center;padding:0; margim:0;width:100%;" >
@@ -237,7 +234,7 @@ border-radius:8px;box-shadow:0px 4px 0px #062a6e,0px 4px 8px rgba(0,0,0,0,3); bo
 	<div style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 5px;align-items:center;">
 	
 	<a href = "#" id= "link" > ACESSÓRIOS </a>
-	<a href="#" id="link" onclick="document.getElementById('historia').style.display='none';document.getElementById('historia-texto').style.display='none';document.getElementById('historia-texto2').style.display='none';document.getElementById('camisetas').style.display='block';document.getElementById('camisetas').scrollIntoView();return false;"> CAMISETAS</a>
+	<a href="#" id="link" onclick="document.getElementById('historia').style.display='none';document.getElementById('quadro-historia').style.display='none';document.getElementById('camisetas').style.display='block';document.getElementById('camisetas').scrollIntoView();return false;"> CAMISETAS</a>
 	<a href = "#" id= "link" > MOLETOM </a>
 	<a href = "#" id= "link" > CALÇAS </a>
 	<a href = "#" id= "link" > BERMUDAS</a>
@@ -345,7 +342,7 @@ function tocarMusica() {
 	</div>
 <!-- ===== CAMISETAS ===== -->
 <section id="camisetas" style="display:none; position:absolute; left:0; top:1080px; width:100%; box-sizing:border-box; z-index:5; font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; text-align: center;">
-<button onclick="document.getElementById('camisetas').style.display='none';document.getElementById('historia').style.display='block';document.getElementById('historia-texto').style.display='block';document.getElementById('historia-texto2').style.display='block';window.scrollTo(0,0)" style="background:#007bff; color:white; 
+<button onclick="document.getElementById('camisetas').style.display='none';document.getElementById('historia').style.display='block';document.getElementById('quadro-historia').style.display='block';window.scrollTo(0,0)" style="background:#007bff; color:white; 
 padding:10px 20px; border:none; border-radius:8px; cursor:pointer;">Voltar</button>
   <h2 style="color: #004aad; font-size: 28px;">CAMISETAS</h2>
   <p style="color: #555;">Escolha sua camiseta do Império Azurra</p>
@@ -354,7 +351,7 @@ padding:10px 20px; border:none; border-radius:8px; cursor:pointer;">Voltar</butt
 
     <!-- CAMISETA 1 - BRANCA -->
     <div style="background: white; width: 280px; flex-shrink:0; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding-bottom: 15px;">
-	<img src="cbi.jpeg" style="width: 100%; height:auto; display:block;">
+	<img src="cbi.jpeg" onclick="document.getElementById('foto-grande').style.display='flex'" style="width: 100%; height:auto; display:block; cursor:pointer;">
      
   
       <p style="margin: 5px; color: #666; font-size: 14px;">Tamanhos: P | M | G | GG | GGG</p>
@@ -376,6 +373,7 @@ left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center;
     <span onclick="document.getElementById('foto-grande').style.display='none'" style="position:absolute; top:2px; 
 	right:10px; color:#333; font-size:30px; font-weight:bold; cursor:pointer; font-family:Arial; line-height:1; z-index:10;">&times;</span>
     <img src="cbi.jpeg" style="width:100%; border-radius:8px; display:block;">
+    <p style="text-align:center; font-family:Arial; font-weight:bold; color:#004aad; font-size:20px; margin:10px 0 0 0;">R$ 70,00</p>
   </div>
 </div>
 <!-- ===== FIM CAMISETAS ===== -->
