@@ -3,7 +3,7 @@
 <head>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=1360, initial-scale=1.0">
 
 <style>
 @font-face {
@@ -22,7 +22,7 @@ body{
 #container{
 	fonte-family:rye;
 	background:;
-	width:960px;
+	width:1360px;
 	margin:0 auto ;
 	padding: 10px;
 	display:flex;
@@ -102,31 +102,34 @@ ul li + li::before{
 </head>
 <body>
 
-<!-- CAIXA DE LOGIN - ORIGINAL 520px, NÃO MEXER MAIS -->
-<div id="caixaLogin" style="position:absolute; left:20px; top:520px; width:170px; 
-background:white; border:2px solid #003399; border-radius:12px; padding:8px; 
+<!-- CAIXA DE LOGIN - BEM EMBAIXO DO BOTÃO ACESSÓRIOS -->
+<div id="caixaLogin" style="position:absolute; left:20px; top:580px; width:250px; 
+background:white; border:2px solid #003399; border-radius:10px; padding:6px 10px; 
 box-shadow:0 3px 10px rgba(0,0,0,0.15); z-index:1000; font-family:Arial;">
-  <h3 style="text-align:center; color:#003399; margin:0 0 15px 0;">🦁 LOGIN</h3>
+  <h3 style="text-align:center; color:#003399; margin:0 0 6px 0; font-size:15px;">🦁 LOGIN</h3>
   
   <div id="formLogin">
-    <label style="font-size:13px; font-weight:bold;">E-mail:</label><br>
-    <input id="emailLogin" type="email" placeholder="seu@email.com" style="width:100%; 
-	padding:6px; margin:2px 0 6px 0; border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
-    
-    <label style="font-size:13px; font-weight:bold;">Senha:</label><br>
-    <input id="senhaLogin" type="password" placeholder="Sua senha" style="width:100%; padding:6px; margin:2px 0 8px 0; 
-	border:1px solid #ccc; border-radius:8px; box-sizing:border-box;"><br>
-    
-    <button onclick="fazerLogin()" style="width:100%; background:#003399; color:white; 
-	border:none; padding:8px; border-radius:8px; font-weight:bold; cursor:pointer;">ENTRAR</button>
-    
-    <p style="text-align:center; font-size:13px; margin:15px 0 0 0;">Não tem conta? <a href="#" onclick="mostrarCadastro(); 
-	return false;" style="color:#003399; font-weight:bold;">Cadastre-se</a></p>
+    <div style="display:flex; gap:6px; align-items:flex-end;">
+      <div style="flex:1;">
+        <label style="font-size:11px; font-weight:bold;">E-mail:</label><br>
+        <input id="emailLogin" type="email" placeholder="seu@email.com" style="width:100%; 
+        padding:5px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; font-size:12px;">
+      </div>
+      <div style="flex:1;">
+        <label style="font-size:11px; font-weight:bold;">Senha:</label><br>
+        <input id="senhaLogin" type="password" placeholder="Sua senha" style="width:100%; padding:5px; 
+        border:1px solid #ccc; border-radius:6px; box-sizing:border-box; font-size:12px;">
+      </div>
+      <button onclick="fazerLogin()" style="background:#003399; color:white; 
+      border:none; padding:6px 12px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:12px; white-space:nowrap;">ENTRAR</button>
+    </div>
+    <p style="text-align:center; font-size:11px; margin:6px 0 0 0;">Não tem conta? <a href="#" onclick="mostrarCadastro(); 
+    return false;" style="color:#003399; font-weight:bold;">Cadastre-se</a></p>
   </div>
 
   <div id="logado" style="display:none; text-align:center;">
-    <p style="font-weight:bold; color:#003399;">Bem-vindo, <span id="nomeUsuario"></span>!</p>
-    <button onclick="sair()" style="background:#dc3545; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">SAIR</button>
+    <p style="font-weight:bold; color:#003399; font-size:13px; margin:6px 0;">Bem-vindo, <span id="nomeUsuario"></span>!</p>
+    <button onclick="sair()" style="background:#dc3545; color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer;">SAIR</button>
   </div>
 </div>
 
@@ -174,7 +177,8 @@ box-shadow:0 3px 10px rgba(0,0,0,0.15); z-index:1000; font-family:Arial;">
   </div>
 </div>
 
-	<div style="position:absolute; left:20px; top:810px; text-align:center; z-index:10;">
+<!-- INSTAGRAM - EMBAIXO DO LOGIN, ALINHADO NA PAREDE -->
+	<div style="position:absolute; left:20px; top:690px; text-align:center; z-index:10;">
 <a href="https://instagram.com/imperioazurra" target="_blank" style="display:inline-flex; align-items:center; justify-content:center;
 gap:8px; background:white; color:#0b4db3; font-size:17px; font-weight:bold; padding:12px 10px; width:190px; box-sizing:border-box;
 border-radius:30px; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);">
@@ -183,8 +187,8 @@ border-radius:30px; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);
 </a>
 </div>
 
-<!-- BOTÃO WHATSAPP - GRUPO - DESCIDO PRA 865px -->
-<div style="position:absolute; left:20px; top:865px; text-align:center; z-index:10;">
+<!-- BOTÃO WHATSAPP - EMBAIXO DO INSTAGRAM, ALINHADO NA PAREDE -->
+<div style="position:absolute; left:20px; top:750px; text-align:center; z-index:10;">
 <a href="https://chat.whatsapp.com/Dy1IzfSVJHvJVFaDlE3uSl" target="_blank" style="display:inline-flex; align-items:center; justify-content:center;
 gap:8px; background:white; color:#0b4db3; font-size:17px; font-weight:bold; padding:12px 10px; width:190px; box-sizing:border-box;
 border-radius:30px; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);">
@@ -335,7 +339,7 @@ border-radius:8px;box-shadow:0px 4px 0px #062a6e,0px 4px 8px rgba(0,0,0,0,3); bo
 </div>
 
 	<div id="container">
-	<div style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 5px;align-items:center;">
+	<div style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 5px;align-items:center; justify-content:center;">
 	<a href = "#" id= "link" > ACESSÓRIOS </a>
 	<a href="#" id="link" onclick="document.getElementById('historia').style.display='none';document.getElementById('quadro-historia').style.display='none';document.getElementById('camisetas').style.display='block';document.getElementById('camisetas').scrollIntoView();return false;"> CAMISETAS</a>
 	<a href = "#" id= "link" > MOLETOM </a>
@@ -355,7 +359,7 @@ border-radius:8px;box-shadow:0px 4px 0px #062a6e,0px 4px 8px rgba(0,0,0,0,3); bo
 </select>
 <button id="btnPlayPause" onclick="pausarTocar()" style="padding:6px 8px; 
 background:#0A3D91; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer;">⏸️</button>
-<audio id="tocador" controls style="width:130px; height:32px;"></audio>
+<audio id="tocador" style="display:none;"></audio>
 	</div>
 	<script>
 	function tocarMusica() {
@@ -453,15 +457,5 @@ left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center;
   </div>
 </div>
 
-<script>
-function ajustarCelular(){
-  var zoom = window.innerWidth / 1360;
-  if(zoom > 1) zoom = 1;
-  document.body.style.zoom = zoom;
-}
-window.addEventListener('resize', ajustarCelular);
-window.addEventListener('load', ajustarCelular);
-ajustarCelular();
-</script>
 </body>
 </html>
