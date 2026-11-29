@@ -462,30 +462,27 @@ left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center;
   // ENCOLHE O SITE PRA CABER NA TELA DO CELULAR - SEM BARRA PRO LADO
   function ajustarTela(){
     var escala = window.innerWidth / 1360;
-    document.body.style.zoom = escala;
+    document.documentElement.style.zoom = escala;
+document.body.style.zoom = 1;
   }
   ajustarTela();
   window.addEventListener('resize', ajustarTela);
 </script>
 <style>
-  /* TRAVA LOGIN E MÚSICA NO LUGAR CERTO - NÃO MEXER */
-  .login-box{
-    position:absolute !important;
-    left:20px !important;
+  #caixaLogin{
     box-sizing:border-box !important;
     overflow:hidden !important;
+    max-width:250px !important;
   }
-  .login-box input{
+  #caixaLogin input{
     width:100% !important;
     box-sizing:border-box !important;
     min-width:0 !important;
   }
-  .btn-musica, #btnMusica, #musicaBtn, .music-btn{
-    position:absolute !important;
-    top:20px !important;
-    right:20px !important;
-    left:auto !important;
-    z-index:9999 !important;
+  html, body{
+    overflow-x:hidden !important;
+    margin:0 !important;
+    padding:0 !important;
   }
 </style>
 </body>
