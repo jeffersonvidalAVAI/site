@@ -467,5 +467,26 @@ left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center;
   ajustarTela();
   window.addEventListener('resize', ajustarTela);
 </script>
+<style>
+  /* TRAVA LOGIN E MÚSICA NO LUGAR CERTO - NÃO MEXER */
+  .login-box{
+    position:absolute !important;
+    left:20px !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  .login-box input{
+    width:100% !important;
+    box-sizing:border-box !important;
+    min-width:0 !important;
+  }
+  .btn-musica, #btnMusica, #musicaBtn, .music-btn{
+    position:absolute !important;
+    top:20px !important;
+    right:20px !important;
+    left:auto !important;
+    z-index:9999 !important;
+  }
+</style>
 </body>
 </html>
