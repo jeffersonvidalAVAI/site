@@ -473,42 +473,36 @@ document.body.style.zoom = 1;
  <style>
   <style>
   <style>
+ <style>
   @media (max-width: 768px){
+    /* TRAVA O SITE DENTRO DA TELA */
+    html, body{
+      width:100vw !important;
+      max-width:100vw !important;
+      overflow-x:hidden !important;
+      margin:0 !important;
+      padding:0 !important;
+    }
+    *{
+      box-sizing:border-box !important;
+      max-width:100vw !important;
+    }
+    img, video, iframe{
+      max-width:100% !important;
+      height:auto !important;
+    }
+
+    /* SUA CAIXA DE LOGIN - DO JEITO QUE JÁ FICOU BOM */
     #caixaLogin{
       position:absolute !important;
       left:4vw !important;
       top:620px !important;
       width:92vw !important;
       max-width:92vw !important;
-      box-sizing:border-box !important;
       transform:none !important;
       zoom:1 !important;
       margin:0 !important;
       padding:12px !important;
-    }
-    #caixaLogin form, #caixaLogin > div:nth-child(2){
-      display:flex !important;
-      flex-direction:row !important;
-      gap:8px !important;
-      align-items:flex-end !important;
-      width:100% !important;
-    }
-    #caixaLogin label{
-      display:block !important;
-      white-space:nowrap !important;
-      font-size:14px !important;
-    }
-    #caixaLogin input{
-      width:100% !important;
-      box-sizing:border-box !important;
-      font-size:14px !important;
-      padding:8px !important;
-      min-width:0 !important;
-    }
-    #caixaLogin button{
-      white-space:nowrap !important;
-      font-size:14px !important;
-      padding:8px 12px !important;
     }
   }
 </style>
