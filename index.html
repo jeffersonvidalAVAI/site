@@ -469,32 +469,46 @@ document.body.style.zoom = 1;
   window.addEventListener('resize', ajustarTela);
 </script>
 <style>
+ <style>
   @media (max-width: 768px){
-        #caixaLogin{
+    #caixaLogin{
       position:absolute !important;
-      width:250px !important;
-      max-width:250px !important;
+      left:10px !important;
+      top:620px !important;
+      width:280px !important;
+      max-width:280px !important;
       margin:0 !important;
-      left:20px !important;
-      top:780px !important;
+      padding:5px !important;
       box-sizing:border-box !important;
-      display:block !important;
+      display:flex !important;
+      flex-direction:row !important;
+      flex-wrap:wrap !important;
+      align-items:center !important;
+      gap:3px !important;
+      font-size:11px !important;
     }
     #caixaLogin div, #caixaLogin form{
-      display:block !important;
-      width:100% !important;
+      display:inline-block !important;
+      width:auto !important;
     }
     #caixaLogin input{
-      display:block !important;
-      width:100% !important;
-      box-sizing:border-box !important;
-      margin:4px 0 8px 0 !important;
+      display:inline-block !important;
+      width:70px !important;
+      padding:3px !important;
+      font-size:11px !important;
+      margin:0 !important;
     }
     #caixaLogin label, #caixaLogin span{
-      display:block !important;
+      display:inline-block !important;
+      font-size:11px !important;
+    }
+    #caixaLogin button{
+      padding:3px 6px !important;
+      font-size:11px !important;
     }
   }
 </style>
 </body>
 </html>
+
 
