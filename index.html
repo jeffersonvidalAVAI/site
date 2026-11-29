@@ -470,16 +470,20 @@ document.body.style.zoom = 1;
 </script>
 <style>
  <style>
- @media (max-width: 768px){
+ <style>
+  @media (max-width: 768px){
     #caixaLogin{
       position:absolute !important;
       left:35px !important;
       top:620px !important;
-      width:1050px !important;
-      max-width:1050px !important;
+      width:1250px !important;
+      max-width:1250px !important;
       padding:25px 30px !important;
       box-sizing:border-box !important;
       font-size:36px !important;
+    }
+    #caixaLogin *{
+      white-space:nowrap !important;
     }
     #caixaLogin form, #caixaLogin > div:nth-child(2){
       display:flex !important;
@@ -488,11 +492,15 @@ document.body.style.zoom = 1;
       align-items:flex-end !important;
       width:100% !important;
     }
+    #caixaLogin form > div, #caixaLogin > div:nth-child(2) > div{
+      flex:0 0 400px !important;
+      min-width:400px !important;
+      max-width:400px !important;
+    }
     #caixaLogin label{
       display:block !important;
       font-size:36px !important;
       margin-bottom:8px !important;
-      white-space:nowrap !important;
     }
     #caixaLogin input{
       display:block !important;
@@ -502,11 +510,14 @@ document.body.style.zoom = 1;
       box-sizing:border-box !important;
     }
     #caixaLogin button{
-      padding:15px 25px !important;
+      flex:0 0 220px !important;
+      padding:15px 10px !important;
       font-size:36px !important;
-      white-space:nowrap !important;
     }
   }
+</style>
+</body>
+</html>
 </style>
 </body>
 </html>
